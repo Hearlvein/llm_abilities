@@ -1,0 +1,16 @@
+{"a": 13, "b": 23, "gold": "36", "n": 2, "n_carries": 0, "task_id": "n2-000"}
+{"a": 29, "b": 80, "gold": "109", "n": 2, "n_carries": 1, "task_id": "n2-001"}
+{"a": 45, "b": 46, "gold": "91", "n": 2, "n_carries": 1, "task_id": "n2-002"}
+{"a": 75, "b": 91, "gold": "166", "n": 2, "n_carries": 1, "task_id": "n2-003"}
+{"a": 100, "b": 687, "gold": "787", "n": 3, "n_carries": 0, "task_id": "n3-000"}
+{"a": 111, "b": 583, "gold": "694", "n": 3, "n_carries": 0, "task_id": "n3-001"}
+{"a": 259, "b": 970, "gold": "1229", "n": 3, "n_carries": 2, "task_id": "n3-002"}
+{"a": 724, "b": 841, "gold": "1565", "n": 3, "n_carries": 1, "task_id": "n3-003"}
+{"a": 2053, "b": 8729, "gold": "10782", "n": 4, "n_carries": 2, "task_id": "n4-000"}
+{"a": 4131, "b": 8005, "gold": "12136", "n": 4, "n_carries": 1, "task_id": "n4-001"}
+{"a": 4196, "b": 9226, "gold": "13422", "n": 4, "n_carries": 3, "task_id": "n4-002"}
+{"a": 7692, "b": 7943, "gold": "15635", "n": 4, "n_carries": 3, "task_id": "n4-003"}
+{"a": 15027, "b": 75857, "gold": "90884", "n": 5, "n_carries": 2, "task_id": "n5-000"}
+{"a": 84475, "b": 95475, "gold": "179950", "n": 5, "n_carries": 3, "task_id": "n5-001"}
+{"a": 93071, "b": 97568, "gold": "190639", "n": 5, "n_carries": 3, "task_id": "n5-002"}
+{"a": 96837, "b": 99756, "gold": "196593", "n": 5, "n_carries": 4, "task_id": "n5-003"}

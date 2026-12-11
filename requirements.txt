@@ -1,0 +1,19 @@
+# CPU pilot used the PyTorch CPU wheel:
+#   uv pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# On a CUDA host, the ordinary PyPI torch wheel is fine.
+torch==2.15.0
+transformers==5.27.0
+accelerate==1.16.0
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+matplotlib==3.11.2
+ipykernel==7.4.0
+nbformat==5.11.1
+nbconvert==7.18.0
+safetensors==0.8.0
+tokenizers==0.23.3
+
+# Only needed for the 4-bit 14B run and the fp16-vs-4-bit control.
+# It is not used by the CPU pilot.
+bitsandbytes>=0.45
