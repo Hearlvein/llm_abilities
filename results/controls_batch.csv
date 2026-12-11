@@ -1,0 +1,21 @@
+model,task_id,raw_batch1,raw_batched,same_raw,exact_batch1,exact_batched
+qwen2.5-3b,n2-000, 34, 34,True,True,True
+qwen2.5-3b,n2-001, 92, 92,True,True,True
+qwen2.5-3b,n2-002, 101, 101,True,True,True
+qwen2.5-3b,n2-003, 41, 41,True,True,True
+qwen2.5-3b,n2-004, 54, 54,True,True,True
+qwen2.5-3b,n2-005, 104, 104,True,True,True
+qwen2.5-3b,n2-006, 38, 38,True,True,True
+qwen2.5-3b,n2-007, 67, 67,True,True,True
+qwen2.5-3b,n2-008, 71, 71,True,True,True
+qwen2.5-3b,n2-009, 78, 78,True,True,True
+qwen2.5-3b,n3-000, 494, 494,True,True,True
+qwen2.5-3b,n3-001, 407, 407,True,True,True
+qwen2.5-3b,n3-002, 948, 948,True,True,True
+qwen2.5-3b,n3-003, 247, 247,True,True,True
+qwen2.5-3b,n3-004, 871, 871,True,True,True
+qwen2.5-3b,n3-005, 648, 648,True,True,True
+qwen2.5-3b,n3-006, 983, 983,True,True,True
+qwen2.5-3b,n3-007, 308, 308,True,True,True
+qwen2.5-3b,n3-008, 1000, 1000,True,False,False
+qwen2.5-3b,n3-009, 1069, 1069,True,True,True

@@ -1,0 +1,135 @@
+{
+  "n_rows": 320,
+  "n_main_rows": 240,
+  "models": [
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "qwen2.5-3b"
+  ],
+  "run_items_per_n": 10,
+  "failure_region_exists": true,
+  "extraction_status": "pending",
+  "checks_pass_including_human": false,
+  "checks": {
+    "generator": {
+      "status": "pass",
+      "pilot_items": 400,
+      "full_items": 600,
+      "fewshot_items": 16,
+      "n_values": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "pilot_per_n": 100,
+      "full_per_n": 150,
+      "fewshot_per_n": 4,
+      "seeds": {
+        "pilot": 20261211,
+        "full": 20261212,
+        "fewshot": 20261213
+      },
+      "checks": [
+        "column-wise gold equals int addition",
+        "no duplicate unordered pairs",
+        "few-shot disjoint from pilot and full",
+        "operands have exactly n digits",
+        "per-n counts equal configured counts"
+      ]
+    },
+    "tokenization_roundtrip": {
+      "status": "pass",
+      "rows": 320,
+      "failed_rows": 0
+    },
+    "identity": {
+      "status": "pass",
+      "qualifying_items": 204,
+      "total_items": 320,
+      "failures": 0,
+      "limit": "only items whose raw generation is exactly space+gold; final newline excluded; consistency check, not an independent scorer"
+    },
+    "scorer_vs_generate": {
+      "status": "pass",
+      "rows": 30,
+      "dtype": "float16",
+      "max_abs_diff_lowp": 0.023159146308898926,
+      "argmax_agreement": true,
+      "limit": "same weights and tokenizer; a different code path, not an independent model; low-precision differences in log-prob are expected"
+    },
+    "scorer_vs_generate_fp32": {
+      "status": "pass",
+      "rows": 5,
+      "max_abs_diff": 1.5944242477416992e-05,
+      "limit": "0.5B only; checks numerical noise, not a second model"
+    },
+    "quant_control": {
+      "status": "skipped",
+      "reason": "skipped: bitsandbytes unavailable"
+    },
+    "batch_control": {
+      "status": "ran",
+      "rows": 20,
+      "same_raw_rate": 1.0,
+      "exact_agreement": 1.0
+    },
+    "extraction_human": {
+      "status": "pending",
+      "csv": "results/extraction_check.csv",
+      "limit": "requires human labels; the agent did not fill them"
+    }
+  },
+  "go_no_go": [
+    {
+      "n": 2,
+      "exact_min": 0.8,
+      "exact_max": 1.0,
+      "digit_min": 0.8,
+      "digit_max": 1.0,
+      "logp_min": -0.5600427993782796,
+      "logp_max": -0.20382475790393073,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "n": 3,
+      "exact_min": 0.7,
+      "exact_max": 0.9,
+      "digit_min": 0.75,
+      "digit_max": 0.975,
+      "logp_min": -0.5061310448932151,
+      "logp_max": -0.17970948693032066,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "n": 4,
+      "exact_min": 0.6,
+      "exact_max": 1.0,
+      "digit_min": 0.625,
+      "digit_max": 1.0,
+      "logp_min": -0.45528194959098034,
+      "logp_max": -0.1270820398205182,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "n": 5,
+      "exact_min": 0.5,
+      "exact_max": 0.8,
+      "digit_min": 0.52,
+      "digit_max": 0.9400000000000001,
+      "logp_min": -0.5073765130913152,
+      "logp_max": -0.17231889865693767,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    }
+  ],
+  "curve_fits_interpretable": false,
+  "notes": [
+    "Three scale points: curve fits are descriptive, not a powered emergence test.",
+    "Human extraction labels and failure labels are pending unless filled by a person.",
+    "The 7B and 14B models were not downloaded or run on this host."
+  ]
+}

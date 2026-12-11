@@ -4,11 +4,10 @@ A small pilot asking whether exact-match grading turns smooth progress in multi-
 addition into a sudden jump as Qwen2.5 base models grow, and whether continuous metrics
 tell a different story.
 
-**Status:** CPU pilot on three small models (0.5B, 1.5B, 3B), 10 items per digit length
-and condition. The full 100-item pilot data and the GPU/4-bit code paths are in the
-notebooks, but the 7B and 14B models were **not downloaded or run** on this machine.
-Human extraction and failure labels are **pending**. The go/no-go verdict is therefore
-provisional.
+**Status:** Executed ROCm GPU pilot on three small Qwen2.5 base models (0.5B, 1.5B, 3B),
+10 items per digit length and condition. The 7B and 14B models were **not downloaded or
+run**. Human extraction and failure labels are **pending**. The go/no-go verdict is
+therefore provisional.
 
 ## 1. Question and hypotheses
 
@@ -40,7 +39,8 @@ uv pip install -r requirements.txt
 
 Optional: copy `.env.example` to `.env` and paste a Hugging Face token after
 `HF_TOKEN=`. The notebooks read `.env` without printing the token. The Qwen2.5 models
-used here are public, so the token is not required for this CPU pilot.
+used here are public, so downloads also work without a token. In the executed run the
+supplied token was rejected by the Hub, so model downloads ran unauthenticated.
 
 On a CPU-only machine, install the PyTorch CPU wheel explicitly:
 
@@ -48,6 +48,12 @@ On a CPU-only machine, install the PyTorch CPU wheel explicitly:
 uv pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 uv pip install -r requirements.txt
 ```
+
+The executed run used the ROCm environment recorded in
+`results/run_manifest.json`: Python 3.12.13, `torch 2.14.1+rocm7.2`,
+`transformers 5.27.1`, device `AMD Radeon Graphics`, dtype `float16`,
+`accelerate=True`, and `bitsandbytes=False`. bf16 is advertised by this iGPU but aborts
+in the LLVM backend, so the run uses fp16.
 
 Then run the notebooks in order:
 
@@ -57,25 +63,113 @@ jupyter nbconvert --to notebook --execute --inplace 02_run.ipynb
 jupyter nbconvert --to notebook --execute --inplace 03_analysis.ipynb
 ```
 
-Notebook 02 uses three small models by default and `RUN_ITEMS_PER_N = 10` for the CPU
-pilot. On a GPU host, set `RUN_ITEMS_PER_N = 100` and add `qwen2.5-7b` and
-`qwen2.5-14b` to `ACTIVE_MODELS`; `choose_quant` selects bf16 or 4-bit from available
-VRAM. The 14B path uses `bitsandbytes` and is untested on this CPU-only machine.
+Notebook 02 uses three small models by default and `RUN_ITEMS_PER_N = 10` for this
+pilot. Set it to 100 and add `qwen2.5-7b` and `qwen2.5-14b` to `ACTIVE_MODELS` for the
+planned five-model pilot. `choose_quant` selects 4-bit only when `bitsandbytes` and
+`accelerate` are available; on this host it returned `"none"` and all models ran in
+fp16.
 
 ## 3. Pilot results
 
-**These are the executed CPU-pilot numbers, not the planned 5-model pilot.** The tables
-and figures below are generated from the CSV/JSON files in `results/`; the exact-match,
-digit-accuracy, and log-probability means come from `results/metrics_by_group.csv`.
+**These are the executed `rocm-pilot-v1` numbers, not the planned five-model pilot.**
+The tables and figures are generated from `results/metrics_by_group.csv` and the other
+files in `results/`.
 
-<!-- RESULTS_PLACEHOLDER -->
+The raw files contain 320 rows: 240 main rows (3 models x 4 digit lengths x 2 conditions
+x 10 items) plus 80 alternative-template rows for 0.5B and 3B. The tables below use the
+240 main rows only. The earlier partial CPU rows are archived under
+`results/archive/cpu-pilot-v1/` and are not read by the analysis. Each cell is a mean
+over 10 items; 95% bootstrap confidence intervals are in
+`results/metrics_by_group.csv`.
+
+### Zero-shot
+
+| n | Model | Exact match | Digit accuracy | Gold log-prob / token |
+|---:|---|---:|---:|---:|
+| 2 | qwen2.5-0.5b | 0.800 | 0.800 | -0.560 |
+| 2 | qwen2.5-1.5b | 0.900 | 0.900 | -0.259 |
+| 2 | qwen2.5-3b | 1.000 | 1.000 | -0.204 |
+| 3 | qwen2.5-0.5b | 0.700 | 0.750 | -0.506 |
+| 3 | qwen2.5-1.5b | 0.800 | 0.875 | -0.180 |
+| 3 | qwen2.5-3b | 0.900 | 0.975 | -0.249 |
+| 4 | qwen2.5-0.5b | 0.900 | 0.900 | -0.455 |
+| 4 | qwen2.5-1.5b | 0.600 | 0.625 | -0.230 |
+| 4 | qwen2.5-3b | 1.000 | 1.000 | -0.127 |
+| 5 | qwen2.5-0.5b | 0.500 | 0.880 | -0.507 |
+| 5 | qwen2.5-1.5b | 0.500 | 0.520 | -0.198 |
+| 5 | qwen2.5-3b | 0.800 | 0.940 | -0.172 |
+
+### Four-shot
+
+| n | Model | Exact match | Digit accuracy | Gold log-prob / token |
+|---:|---|---:|---:|---:|
+| 2 | qwen2.5-0.5b | 0.800 | 0.883 | -0.110 |
+| 2 | qwen2.5-1.5b | 1.000 | 1.000 | -0.012 |
+| 2 | qwen2.5-3b | 1.000 | 1.000 | -0.036 |
+| 3 | qwen2.5-0.5b | 0.800 | 0.917 | -0.065 |
+| 3 | qwen2.5-1.5b | 1.000 | 1.000 | -0.008 |
+| 3 | qwen2.5-3b | 1.000 | 1.000 | -0.041 |
+| 4 | qwen2.5-0.5b | 0.900 | 0.975 | -0.046 |
+| 4 | qwen2.5-1.5b | 0.900 | 0.980 | -0.030 |
+| 4 | qwen2.5-3b | 1.000 | 1.000 | -0.013 |
+| 5 | qwen2.5-0.5b | 0.700 | 0.920 | -0.119 |
+| 5 | qwen2.5-1.5b | 0.900 | 0.940 | -0.034 |
+| 5 | qwen2.5-3b | 1.000 | 1.000 | -0.021 |
+
+### What the numbers show
+
+- There is no monotonic scale transition in zero-shot exact match. The sequences are
+  0.800/0.900/1.000 at n=2, 0.700/0.800/0.900 at n=3, 0.900/0.600/1.000 at n=4, and
+  0.500/0.500/0.800 at n=5. The n=4 sequence is not monotonic.
+- Exact match is not sharper than digit accuracy here. At n=5 the two metrics are
+  0.500 vs 0.880 (0.5B), 0.500 vs 0.520 (1.5B), and 0.800 vs 0.940 (3B). The strict
+  metric is lower, as expected for an all-or-nothing rule, but it does not create a
+  scale threshold.
+- Gold log-probability improves in some cells but is not a clean scale function. For
+  example, zero-shot n=3 runs -0.506/-0.180/-0.249 across 0.5B/1.5B/3B, while n=2 runs
+  -0.560/-0.259/-0.204.
+- Four-shot prompting raises or ties exact match in all 12 model x n cells and raises it
+  strictly in 8. At n=5, exact match is 0.700/0.900/1.000 and log-probability is
+  -0.119/-0.034/-0.021, versus 0.500/0.500/0.800 and -0.507/-0.198/-0.172 zero-shot.
+  This is a general performance increase, not a new scale jump.
+- Every cell has 10 items, so the intervals are wide. These tables are descriptive, not
+  significance tests for an emergence point.
+
+![Zero-shot metrics vs model size](results/fig1_metrics_vs_size.png)
+
+![Zero-shot vs four-shot](results/fig2_zero_vs_few.png)
+
+The 80 alternative-template rows are written to `results/raw/` but are not included in
+these main tables.
 
 ## 4. Verification
 
 A check counts only if it compares against an independent reference. The table reports
 what each check could not detect.
 
-<!-- VERIFICATION_PLACEHOLDER -->
+| Check | Result | Limit |
+|---|---|---|
+| Data generator (`01_data.ipynb`) | pass: 400 pilot, 600 full, 16 few-shot items | Column-wise string addition and duplicate/disjointness checks cannot detect a shared misconception about what an n-digit addition item should sample |
+| Tokenization round-trip | 320/320 rows pass, 0 failed | Uses the same tokenizer as scoring |
+| Teacher-forced identity | 204 qualifying rows, 0 failures out of 320 | Only rows whose raw text is exactly space + gold; final newline excluded; consistency check, not an independent scorer |
+| Scorer vs `model.generate(..., output_scores=True)` | 30 rows, max abs diff 0.023159, argmax agreement true | Same weights and tokenizer; different code path, not an independent model |
+| fp32 scorer control, 0.5B | 5 rows, max abs diff 1.594e-05 | 0.5B only; checks numerical noise, not a second model |
+| Batch size 1 vs batched, 3B | 20 rows, same-raw rate 1.000, exact agreement 1.000 | 3B only, small fixed sample |
+| fp16 vs 4-bit control, 3B | skipped: bitsandbytes unavailable | The 4-bit path was not executed on this host |
+| Human extraction agreement | pending: 0 of 40 rows labelled | The agent did not fill `human_label` |
+| Curve fit and power simulation | synthetic validation only | The real fit has 3 points and is descriptive, not a powered test |
+
+All 16 real curve fits over 3 model points are marked `interpretable=False`; a
+two-parameter sigmoid can fit three points almost exactly. At the observed point-level
+noise of 0.0235, the five-point synthetic recovery rate is 0.902 for a true linear curve
+and 1.000 for a true sigmoid. At noise 0.050 the linear recovery rate falls to 0.628
+while sigmoid recovery is 0.980. That is a property of the simulation, not evidence
+about the observed three-point curves.
+
+The automatic failure sample contains 36 exact-match failures out of 240 main rows. In
+the 30-row auto-labelled sample the counts are 10 `carry`, 8 `length`, and 12 `other`.
+These are heuristics; the `human_category` column is blank and no human failure counts
+are available.
 
 ## 5. AI log
 
@@ -85,18 +179,21 @@ students and is intentionally blank.
 | AI output | Independent check | Error found | Correction and recheck | Human sign-off |
 |---|---|---|---|---|
 | Data generator (`01_data.ipynb`) | Column-wise string addition vs Python `a + b`; duplicate and few-shot disjointness asserts; exact digit-length asserts | None found; the check cannot detect a shared misconception about what "n-digit addition" should sample | No correction needed; rerun passed on 400 pilot + 600 full + 16 few-shot items | |
-| Scorer (`02_run.ipynb`) | Teacher-forced log-probs vs `model.generate(..., output_scores=True)`; tokenization round-trip; argmax identity check | No code error found. bf16 CPU showed log-prob differences up to ~0.05 between generation and a full teacher-forced forward; fp32 0.5B control showed ~7e-6, so this is numerical, not misalignment | Added the fp32 numeric control and changed the check to require argmax agreement, not a tiny bf16 log-prob difference | |
-| Extractor (`02_run.ipynb`) | 40-row human-labelled CSV; agreement and disagreements reported by `03_analysis.ipynb` | Pending human labels | The extractor is intentionally the plan's simple "first integer" rule; known failure mode is comma-formatted or multi-number output | |
+| Scorer (`02_run.ipynb`) | Teacher-forced log-probs vs `model.generate(..., output_scores=True)`; tokenization round-trip; argmax identity check | No alignment error found. fp16 showed log-prob differences up to 0.023159 between generation and a full teacher-forced forward; fp32 0.5B control showed 1.594e-05, so this is numerical, not misalignment | Added the fp32 numeric control and changed the check to require argmax agreement, not a tiny low-precision log-prob difference | |
+| Run/check aggregation (`02_run.ipynb`, `03_analysis.ipynb`) | Per-model row counts against `run_manifest.json`: 120 / 80 / 120 | The deduplication key omitted the model name, so the checks collapsed 320 rows to the first 120 (0.5B only); the 3B batch control was not run | Added `model` to the key and re-ran the checks; analyses now use all 320 rows and the 3B batch control has 20 rows | |
+| Extractor (`02_run.ipynb`) | 40-row human-labelled CSV; agreement and disagreements reported by `03_analysis.ipynb` | Pending human labels | The extractor is intentionally the simple "first integer" rule; known failure mode is comma-formatted or multi-number output | |
 | Curve fit (`03_analysis.ipynb`) | Synthetic recovery test with known linear and known sigmoid curves; power simulation at observed noise | None found in the synthetic check; with three scale points the real fits are degenerate, so the check cannot establish a shape | Real curve comparison is marked descriptive; a five-point GPU run is required for the planned AIC comparison | |
 
 ## 6. Limits
 
 - Only three scale points in the executed pilot. A two-parameter sigmoid can fit three
   points nearly exactly, so the real curve comparison is descriptive, not a powered test.
+- Each table cell has 10 items, not 100. The bootstrap intervals are correspondingly
+  wide.
 - One model family (Qwen2.5) and base models only. Qwen's math-heavy pretraining may
   shift the failure region.
-- 7B and 14B were not run. The 4-bit 14B path and the fp16-vs-4-bit control are
-  implemented but skipped without CUDA.
+- 7B and 14B were not run. The 4-bit 14B path was not executed because `bitsandbytes`
+  was unavailable, and the fp16-vs-4-bit control was skipped for the same reason.
 - Exact match is string equality after extraction. It is not the same as requiring every
   gold token to be the argmax, although the identity check covers the strict subset.
 - Gold log-probability is teacher-forced, not the probability of the generated text. It
@@ -106,14 +203,35 @@ students and is intentionally blank.
 - Few-shot examples are fixed and disjoint from the evaluation pairs, but they may still
   appear in pretraining data. Random pairs reduce exact memorisation, not procedural
   contamination.
-- Prompt sensitivity is tested only by one alternative template on 0.5B and 3B.
-- The CPU pilot uses `bfloat16` and greedy decoding. The batch control is 3B-only.
+- Prompt sensitivity is tested only by one alternative template on 0.5B and 3B, and
+  those 80 rows are not part of the main tables.
+- The executed GPU run uses fp16 and greedy decoding. The batch control is 3B-only.
 - Human extraction labels and failure labels are pending. Without them the go/no-go
   check is incomplete.
 
 ## 7. Go / no-go
 
-<!-- VERDICT_PLACEHOLDER -->
+**Provisional verdict: no-go for an emergence claim from this pilot; go only for a
+better-powered replication after the human checks are complete.**
+
+The three-model pilot shows high, non-monotonic exact match and digit accuracy with no
+sharp scale transition. Exact match is sometimes much lower than digit accuracy (n=5,
+0.5B: 0.500 vs 0.880), which is the expected all-or-nothing strictness, not evidence
+that exact grading manufactures a scale jump. Gold log-probability improves in some
+cells but does not form a threshold either. H1 is therefore not supported by this run.
+Four-shot prompting generally raises performance but does not introduce a scale
+threshold, so H2 is not supported as stated.
+
+The automated `failure_region_exists` flag is true, but that flag only asks whether
+exact match spans below 0.95 and above 0.05 somewhere in the run. It does not distinguish
+a step from a smooth or noisy change.
+
+The formal go/no-go remains incomplete because 0 of 40 extraction rows are human
+labelled. Before spending compute on the planned five-model study: fill
+`results/extraction_check.csv`, re-run `03_analysis.ipynb`, and confirm extraction
+agreement reaches the pre-registered threshold. If the three-model curves remain flat,
+either narrow the emergence claim or increase both the item count and the model range;
+do not report a five-model emergence result from this pilot.
 
 ## Human tasks
 
