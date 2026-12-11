@@ -38,6 +38,10 @@ source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
+Optional: copy `.env.example` to `.env` and paste a Hugging Face token after
+`HF_TOKEN=`. The notebooks read `.env` without printing the token. The Qwen2.5 models
+used here are public, so the token is not required for this CPU pilot.
+
 On a CPU-only machine, install the PyTorch CPU wheel explicitly:
 
 ```bash
@@ -61,8 +65,8 @@ VRAM. The 14B path uses `bitsandbytes` and is untested on this CPU-only machine.
 ## 3. Pilot results
 
 **These are the executed CPU-pilot numbers, not the planned 5-model pilot.** The tables
-and figures below are generated from `results/metrics_by_group.csv`,
-`results/go_no_go.csv`, and `results/summary.json`.
+and figures below are generated from the CSV/JSON files in `results/`; the exact-match,
+digit-accuracy, and log-probability means come from `results/metrics_by_group.csv`.
 
 <!-- RESULTS_PLACEHOLDER -->
 
