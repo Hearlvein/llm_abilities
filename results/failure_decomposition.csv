@@ -1,0 +1,10 @@
+model,condition,n_items,n_exact,n_failures,n_echo,n_numeric_wrong
+qwen2.5-0.5b,zero,40,29,11,6,5
+qwen2.5-0.5b,few,40,32,8,0,8
+qwen2.5-1.5b,zero,40,28,12,10,2
+qwen2.5-1.5b,few,40,38,2,0,2
+qwen2.5-3b,zero,40,37,3,0,3
+qwen2.5-3b,few,40,40,0,0,0
+ALL,zero,120,94,26,16,10
+ALL,few,120,110,10,0,10
+ALL,all,240,204,36,16,20

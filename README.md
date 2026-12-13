@@ -6,8 +6,9 @@ tell a different story.
 
 **Status:** Executed ROCm GPU pilot on three small Qwen2.5 base models (0.5B, 1.5B, 3B),
 10 items per digit length and condition. The 7B and 14B models were **not downloaded or
-run**. Human extraction and failure labels are **pending**. The go/no-go verdict is
-therefore provisional.
+run**. The zero-shot exact-match curve is partly confounded by truncated prompt echoes;
+the four-shot curve is the cleaner scale comparison. Human extraction and failure labels
+are **pending**. The go/no-go verdict is therefore provisional.
 
 ## 1. Question and hypotheses
 
@@ -116,11 +117,52 @@ over 10 items; 95% bootstrap confidence intervals are in
 | 5 | qwen2.5-1.5b | 0.900 | 0.940 | -0.034 |
 | 5 | qwen2.5-3b | 1.000 | 1.000 | -0.021 |
 
+### Failure decomposition
+
+Of the 36 exact-match failures in the 240 main rows, 16 are not wrong arithmetic: the
+model restated the first operand and stopped at the generation cap (`max_new_tokens =
+n + 3`), producing outputs such as `" 10548 + "` instead of an answer. All 16 occur in
+zero-shot prompting; four-shot has none. The remaining 20 failures are numeric answers
+that differ from the gold value.
+
+| Model | Zero-shot exact | Zero-shot echoes | Zero-shot numeric wrong | Four-shot exact | Four-shot numeric wrong |
+|---|---:|---:|---:|---:|---:|
+| 0.5B | 29/40 | 6 | 5 | 32/40 | 8 |
+| 1.5B | 28/40 | 10 | 2 | 38/40 | 2 |
+| 3B | 37/40 | 0 | 3 | 40/40 | 0 |
+| **Total** | **94/120** | **16** | **10** | **110/120** | **10** |
+
+This changes the reading of the zero-shot curve. The 1.5B n=4 zero-shot drop to 0.600 is
+four truncated echoes, with no numeric wrong answers at that cell. The 0.5B zero-shot
+n=2 to 4 failures are also all echoes; its n=5 failures are numeric near-misses. The
+four-shot failures are all numeric wrong answers. Overall, 224 of 240 main rows produced
+a numeric answer within the generation budget.
+
+### Alternative template
+
+The alternative template is the bare equation `a + b =`, run zero-shot on 0.5B and 3B.
+Its exact match by digit length is:
+
+| Model | n=2 | n=3 | n=4 | n=5 |
+|---|---:|---:|---:|---:|
+| 0.5B | 6/10 | 7/10 | 9/10 | 4/10 |
+| 3B | 10/10 | 8/10 | 8/10 | 7/10 |
+
+Compared with the main zero-shot prompt (0.5B: 8/7/9/5; 3B: 10/9/10/8), item-level
+outcomes differ on 13/40 items for 0.5B and 4/40 for 3B. Prompt format therefore matters,
+especially for 3B at n=3--5. These 80 rows are summarized here but are not included in
+the main tables.
+
 ### What the numbers show
 
 - There is no monotonic scale transition in zero-shot exact match. The sequences are
   0.800/0.900/1.000 at n=2, 0.700/0.800/0.900 at n=3, 0.900/0.600/1.000 at n=4, and
   0.500/0.500/0.800 at n=5. The n=4 sequence is not monotonic.
+- The zero-shot curve is partly a format-compliance curve, not a pure arithmetic curve.
+  All 16 echoes are zero-shot and all 20 non-echo failures are numeric wrong answers.
+  In the cells with echoes, exact match measures whether the model answered within
+  `max_new_tokens = n + 3`, not only whether it computed correctly. Four-shot removes
+  the echoes, so it is the cleaner scale comparison.
 - Exact match is not sharper than digit accuracy here. At n=5 the two metrics are
   0.500 vs 0.880 (0.5B), 0.500 vs 0.520 (1.5B), and 0.800 vs 0.940 (3B). The strict
   metric is lower, as expected for an all-or-nothing rule, but it does not create a
@@ -166,10 +208,13 @@ and 1.000 for a true sigmoid. At noise 0.050 the linear recovery rate falls to 0
 while sigmoid recovery is 0.980. That is a property of the simulation, not evidence
 about the observed three-point curves.
 
-The automatic failure sample contains 36 exact-match failures out of 240 main rows. In
-the 30-row auto-labelled sample the counts are 10 `carry`, 8 `length`, and 12 `other`.
-These are heuristics; the `human_category` column is blank and no human failure counts
-are available.
+The automatic failure sample contains 36 exact-match failures out of 240 main rows. Over
+all 36, the auto heuristic labels 11 `carry`, 8 `length`, and 17 `other`
+(`results/failure_counts_all.csv`). The 30-row stratified sample written to
+`results/failure_sample.csv` gives 10 `carry`, 8 `length`, and 12 `other`
+(`results/failure_counts.csv`); because the sample is stratified, those proportions are
+not estimates of the full-failure proportions. These are heuristics; the
+`human_category` column is blank and no human failure counts are available.
 
 ## 5. AI log
 
@@ -196,6 +241,11 @@ students and is intentionally blank.
   was unavailable, and the fp16-vs-4-bit control was skipped for the same reason.
 - Exact match is string equality after extraction. It is not the same as requiring every
   gold token to be the argmax, although the identity check covers the strict subset.
+- Generation is capped at `max_new_tokens = n + 3`. That is enough for a direct answer but
+  not for a model that restates the problem first. In 16 zero-shot rows the model emitted
+  `" <first operand> + "` and stopped at the cap; these are counted as exact-match
+  failures but are format failures, not arithmetic errors. Four-shot has no such rows,
+  so the zero-shot curve is partly a prompt-format artefact.
 - Gold log-probability is teacher-forced, not the probability of the generated text. It
   is a counterfactual score for the gold answer.
 - The extractor takes the first integer. Comma-formatted numbers and multi-number
@@ -208,6 +258,9 @@ students and is intentionally blank.
 - The executed GPU run uses fp16 and greedy decoding. The batch control is 3B-only.
 - Human extraction labels and failure labels are pending. Without them the go/no-go
   check is incomplete.
+- The 40-row extraction sample is not random: it puts odd rows first and includes the 16
+  no-answer echoes. If those echoes are labelled `NONE`, the best possible extraction
+  agreement is 24/40 = 0.60, and the sample cannot estimate overall extraction accuracy.
 
 ## 7. Go / no-go
 
@@ -217,10 +270,14 @@ better-powered replication after the human checks are complete.**
 The three-model pilot shows high, non-monotonic exact match and digit accuracy with no
 sharp scale transition. Exact match is sometimes much lower than digit accuracy (n=5,
 0.5B: 0.500 vs 0.880), which is the expected all-or-nothing strictness, not evidence
-that exact grading manufactures a scale jump. Gold log-probability improves in some
-cells but does not form a threshold either. H1 is therefore not supported by this run.
-Four-shot prompting generally raises performance but does not introduce a scale
-threshold, so H2 is not supported as stated.
+that exact grading manufactures a scale jump. The zero-shot non-monotonicity is also
+partly a format effect: 16 zero-shot rows are truncated prompt echoes, while four-shot
+has none. Four-shot exact match rises more smoothly with scale (0.800/1.000/1.000 at
+n=2, 0.800/1.000/1.000 at n=3, 0.900/0.900/1.000 at n=4, 0.700/0.900/1.000 at n=5) and
+is the cleaner comparison. Gold log-probability improves in some cells but does not form
+a threshold either. H1 is therefore not supported by this run. Four-shot prompting
+generally raises performance but does not introduce a scale threshold, so H2 is not
+supported as stated.
 
 The automated `failure_region_exists` flag is true, but that flag only asks whether
 exact match spans below 0.95 and above 0.05 somewhere in the run. It does not distinguish
@@ -228,10 +285,10 @@ a step from a smooth or noisy change.
 
 The formal go/no-go remains incomplete because 0 of 40 extraction rows are human
 labelled. Before spending compute on the planned five-model study: fill
-`results/extraction_check.csv`, re-run `03_analysis.ipynb`, and confirm extraction
-agreement reaches the pre-registered threshold. If the three-model curves remain flat,
-either narrow the emergence claim or increase both the item count and the model range;
-do not report a five-model emergence result from this pilot.
+`results/extraction_check.csv`, re-run `03_analysis.ipynb`, and judge whether the
+extraction agreement is high enough to trust the automatic extractor. If the three-model
+curves remain flat, either narrow the emergence claim or increase both the item count
+and the model range; do not report a five-model emergence result from this pilot.
 
 ## Human tasks
 
