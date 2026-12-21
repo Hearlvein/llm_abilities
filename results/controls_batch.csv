@@ -1,0 +1,111 @@
+model,task_id,condition,single_raw,batch_raw,same
+qwen2.5-3b,v2-n4-063,few," 14046
+1234 + 4321 = 5555
+1234 + 4321 = 5555"," 14046
+1234 + 4321 = 5555
+1234 + 4321 = 5555",True
+qwen2.5-3b,v2-n3-083,zero," 1411
+Explain how we arrive at this answer: To find the sum of 697 and 714, we can use the standard addition method. Here's"," 1411
+Explain how we arrive at this answer: To find the sum of 697 and 714, we can use the standard addition method. Here's",True
+qwen2.5-3b,v2-n3-015,few," 1169
+125 + 713 = 838
+168 + 665 = 833
+298 + 3"," 1169
+125 + 713 = 838
+168 + 665 = 833
+298 + 3",True
+qwen2.5-3b,v2-n3-094,zero," 1818
+Step-by-step explanation:
+827 + 991 = 1818
+Q: What is 1000 - 100"," 1818
+Step-by-step explanation:
+827 + 991 = 1818
+Q: What is 1000 - 100",True
+qwen2.5-3b,v2-n8-093,zero," 177198956
+Q: What is 177198956 - 77228284?
+A: 9"," 177198956
+Q: What is 177198956 - 77228284?
+A: 9",True
+qwen2.5-3b,v2-n12-034,few," 1228243831147
+Q: What is 486492271812 + 927037"," 1228243831147
+Q: What is 486492271812 + 927037",True
+qwen2.5-3b,v2-n3-058,few," 1114
+587 + 745 = 1332
+696 + 863 = 1559
+707 +"," 1114
+587 + 745 = 1332
+696 + 863 = 1559
+707 +",True
+qwen2.5-3b,v2-n10-001,zero," 7418914883
+Q: What is 1027116044 + 6391798839?
+"," 7418914883
+Q: What is 1027116044 + 6391798839?
+",True
+qwen2.5-3b,v2-n6-063,zero," 1015140
+Step-by-step explanation:
+492165 + 522975 = 1015140
+Q:"," 1015140
+Step-by-step explanation:
+492165 + 522975 = 1015140
+Q:",True
+qwen2.5-3b,v2-n3-073,few," 1564
+721 + 983 = 1704
+831 + 912 = 1743
+941 +"," 1564
+721 + 983 = 1704
+831 + 912 = 1743
+941 +",True
+qwen2.5-3b,v2-n10-066,few," 14725259041
+Q: What is 5154029105 + 9571229936"," 14725259041
+Q: What is 5154029105 + 9571229936",True
+qwen2.5-3b,v2-n4-059,few," 11128
+11128 + 8943 = 20071
+20071 + 8943 = 2"," 11128
+11128 + 8943 = 20071
+20071 + 8943 = 2",True
+qwen2.5-3b,v2-n2-031,zero," 97
+Explain how we arrive at this answer:
+To find the sum of 31 and 66, we can use the following steps:
+
+1. Write down the numbers one"," 97
+Explain how we arrive at this answer:
+To find the sum of 31 and 66, we can use the following steps:
+
+1. Write down the numbers one",True
+qwen2.5-3b,v2-n4-053,few," 7973
+4856 + 9876 = 14732
+5987 + 8976 = 1496"," 7973
+4856 + 9876 = 14732
+5987 + 8976 = 1496",True
+qwen2.5-3b,v2-n5-034,zero," 74116
+Step-by-step explanation:
+28200 + 45916 = 74116
+Q: What is 282"," 74116
+Step-by-step explanation:
+28200 + 45916 = 74116
+Q: What is 282",True
+qwen2.5-3b,v2-n3-029,few," 599
+365 + 534 = 909
+319 + 481 = 790
+365 + 53"," 599
+365 + 534 = 909
+319 + 481 = 790
+365 + 53",True
+qwen2.5-3b,v2-n2-049,zero," 103
+Explain how we arrive at this answer:
+To find the sum of 37 and 66, we can use the standard addition method. Here's how we arrive"," 103
+Explain how we arrive at this answer:
+To find the sum of 37 and 66, we can use the standard addition method. Here's how we arrive",True
+qwen2.5-3b,v2-n6-093,few," 1714820
+111111 + 370171 = 481562
+153022 + "," 1714820
+111111 + 370171 = 481562
+153022 + ",True
+qwen2.5-3b,v2-n10-031,zero," 9904167822
+Q: What is 2254825518 + 7649342304?
+"," 9904167822
+Q: What is 2254825518 + 7649342304?
+",True
+qwen2.5-3b,v2-n6-081,zero," 1476415
+Q: What is 10000000000000000000000000"," 1476415
+Q: What is 10000000000000000000000000",True

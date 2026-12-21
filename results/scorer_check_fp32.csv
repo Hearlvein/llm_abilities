@@ -1,0 +1,17 @@
+model,family,task_id,condition,n,dtype,argmax_agreement,max_abs_logprob_diff,generated_token_count,answer_token_count
+qwen2.5-0.5b,qwen2.5,v2-n2-000,zero,2,float32,True,5.257129669189453e-05,4,3
+qwen2.5-0.5b,qwen2.5,v2-n3-000,zero,3,float32,True,4.719197750091553e-05,5,4
+qwen2.5-0.5b,qwen2.5,v2-n4-000,zero,4,float32,True,4.094839096069336e-05,6,5
+qwen2.5-0.5b,qwen2.5,v2-n5-001,zero,5,float32,True,3.966689109802246e-05,7,6
+qwen2.5-0.5b,qwen2.5,v2-n6-000,zero,6,float32,True,7.462501525878906e-05,8,7
+qwen2.5-0.5b,qwen2.5,v2-n8-006,zero,8,float32,True,3.17692756652832e-05,10,9
+qwen2.5-0.5b,qwen2.5,v2-n12-001,zero,12,float32,True,8.189678192138672e-05,14,13
+qwen2.5-0.5b,qwen2.5,v2-n2-000,few,2,float32,True,8.930801413953304e-06,40,3
+qwen2.5-0.5b,qwen2.5,v2-n3-000,few,3,float32,True,6.433634553104639e-06,40,4
+qwen2.5-0.5b,qwen2.5,v2-n4-000,few,4,float32,True,5.070120096206665e-06,40,5
+qwen2.5-0.5b,qwen2.5,v2-n5-000,few,5,float32,True,6.88992440700531e-06,40,7
+qwen2.5-0.5b,qwen2.5,v2-n6-000,few,6,float32,True,1.9781291484832764e-05,40,7
+qwen2.5-0.5b,qwen2.5,v2-n8-000,few,8,float32,True,1.6301870346069336e-05,40,9
+qwen2.5-0.5b,qwen2.5,v2-n10-003,few,10,float32,True,2.0995736122131348e-05,40,11
+qwen2.5-0.5b,qwen2.5,v2-n12-008,few,12,float32,True,2.765655517578125e-05,40,13
+pythia-160m,pythia,v2-n2-077,few,2,float32,True,4.76837158203125e-06,40,1

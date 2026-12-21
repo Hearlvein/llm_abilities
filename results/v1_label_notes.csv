@@ -1,0 +1,19 @@
+file,row_id,note
+extraction_check.csv,x000,human label differs from extractor; value preserved
+extraction_check.csv,x001,human label differs from extractor; value preserved
+extraction_check.csv,x002,human label differs from extractor; value preserved
+extraction_check.csv,x003,human label differs from extractor; value preserved
+extraction_check.csv,x004,human label differs from extractor; value preserved
+extraction_check.csv,x005,human label differs from extractor; value preserved
+extraction_check.csv,x008,human label differs from extractor; value preserved
+extraction_check.csv,x009,human label differs from extractor; value preserved
+extraction_check.csv,x010,human label differs from extractor; value preserved
+extraction_check.csv,x011,human label differs from extractor; value preserved
+extraction_check.csv,x012,human label differs from extractor; value preserved
+extraction_check.csv,x013,human label differs from extractor; value preserved
+extraction_check.csv,x014,human label differs from extractor; value preserved
+extraction_check.csv,x015,human label differs from extractor; value preserved
+extraction_check.csv,x016,human label differs from extractor; value preserved
+extraction_check.csv,x017,human label differs from extractor; value preserved
+failure_sample.csv,f000,"auto=length on an echo; preserved, human value is primary"
+failure_sample.csv,f001,human=formatting on a clean wrong number; preserved

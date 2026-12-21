@@ -1,0 +1,451 @@
+{
+  "run_id": "rocm-pilot-v2",
+  "n_rows": 12848,
+  "n_main_rows": 12800,
+  "models": [
+    "pythia-1.4b",
+    "pythia-160m",
+    "pythia-1b",
+    "pythia-2.8b",
+    "pythia-410m",
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "qwen2.5-3b"
+  ],
+  "families": [
+    "pythia",
+    "qwen2.5"
+  ],
+  "n_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "run_items_per_n": 100,
+  "max_new_tokens": 40,
+  "python_version": "3.12.13",
+  "failure_region_by_family": {
+    "pythia": false,
+    "qwen2.5": true
+  },
+  "v2_extraction_status": "missing",
+  "primary_human_extraction": {
+    "status": "reported",
+    "source": "results/archive/rocm-pilot-v1/extraction_check.csv",
+    "n_total": 40,
+    "n_empty_human_label": 0,
+    "n_labelled": 40,
+    "agreement": 0.6,
+    "ci_lo": 0.445956198273935,
+    "ci_hi": 0.7365188938759863,
+    "n_disagreements": 16
+  },
+  "primary_human_failure": {
+    "status": "reported",
+    "source": "results/archive/rocm-pilot-v1/failure_sample.csv",
+    "n_total": 30,
+    "n_empty_human_category": 0,
+    "n_labelled": 30,
+    "human_category_counts": "{\"carry\": 6, \"formatting\": 13, \"length\": 1, \"other\": 10}",
+    "auto_category_counts": "{\"carry\": 10, \"length\": 8, \"other\": 12}",
+    "auto_human_row_agreement": 0.43333333333333335
+  },
+  "extraction_format_failure_rows": 0,
+  "checks_pass_pipeline": true,
+  "checks_pass_including_human": false,
+  "verdict": {
+    "pipeline": "pass (with documented fp16 identity near-ties)",
+    "design": "inconclusive: three Qwen and five Pythia points, no pre-registered threshold reached; no emergent-transition claim",
+    "basis": {
+      "primary_human_extraction_agreement": 0.6,
+      "primary_human_failure_labels": 30,
+      "v2_human_labels": "pending (blank by design)",
+      "four_metrics": [
+        "exact_match",
+        "digit_accuracy",
+        "gold_logprob_digits_mean",
+        "edit_sim"
+      ],
+      "identity_note": "2 fp16 teacher-forced argmax near-ties on correct generations; fp32 control passed"
+    }
+  },
+  "headline_metrics": [
+    "exact_match",
+    "digit_accuracy",
+    "gold_logprob_digits_mean",
+    "edit_sim"
+  ],
+  "checks": {
+    "generator": {
+      "status": "pass",
+      "version": "rocm-pilot-v2",
+      "pilot_items": 800,
+      "full_items": 800,
+      "fewshot_items": 32,
+      "n_values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "pilot_per_n": 100,
+      "full_per_n": 100,
+      "fewshot_per_n": 4,
+      "seeds": {
+        "pilot": 20261214,
+        "full": 20261215,
+        "fewshot": 20261216
+      },
+      "v1_pairs_excluded": 1011,
+      "checks": [
+        "column-wise gold equals int addition",
+        "no duplicate unordered pairs",
+        "few-shot disjoint from pilot and full",
+        "pilot and full disjoint",
+        "v2 items disjoint from archived v1 items",
+        "operands have exactly n digits",
+        "gold has n or n+1 digits",
+        "per-n counts equal configured counts"
+      ]
+    },
+    "extractor_tests": {
+      "status": "pass",
+      "cases": 15,
+      "failed": 0
+    },
+    "tokenization_roundtrip": {
+      "status": "pass",
+      "rows": 12848,
+      "failed_rows": 0,
+      "families": [
+        "pythia",
+        "qwen2.5"
+      ]
+    },
+    "identity": {
+      "status": "warn",
+      "qualifying_items": 2863,
+      "total_items": 12848,
+      "failures": 2,
+      "mismatch_examples": [
+        {
+          "model": "qwen2.5-0.5b",
+          "family": "qwen2.5",
+          "task_id": "v2-n3-087",
+          "condition": "zero",
+          "position": 3,
+          "gold_id": 16,
+          "argmax_id": 17
+        },
+        {
+          "model": "qwen2.5-0.5b",
+          "family": "qwen2.5",
+          "task_id": "v2-n8-034",
+          "condition": "few",
+          "position": 2,
+          "gold_id": 20,
+          "argmax_id": 19
+        }
+      ],
+      "limit": "only items whose raw generation is exactly space+gold; newline tokens excluded; fp16 near-ties can flip teacher-forced argmax without changing generated text"
+    },
+    "scorer_vs_generate": {
+      "status": "pass",
+      "rows": 16,
+      "dtype": "float16",
+      "max_abs_diff_lowp": 0.31350135803222656,
+      "argmax_agreement": true,
+      "argmax_agreement_rate": 1.0,
+      "limit": "same weights/tokenizer, different code path; fp16 near-ties possible so fp32 control is relevant"
+    },
+    "scorer_vs_generate_fp32": {
+      "status": "pass",
+      "rows": 16,
+      "max_abs_diff": 8.189678192138672e-05,
+      "limit": "smallest model in each active family; checks numerical noise, not a second model"
+    },
+    "quant_control": {
+      "status": "not_run",
+      "reason": "bitsandbytes unavailable on this ROCm image",
+      "limit": "no 4-bit control available"
+    },
+    "batch_control": {
+      "status": "pass",
+      "rows": 20,
+      "same_raw_rate": 1.0,
+      "same_extracted_count": 20,
+      "model": "qwen2.5-3b",
+      "limit": "one model, 20 items; not a full decode-equivalence proof"
+    },
+    "echo_recheck": {
+      "status": "pass",
+      "n_old_echoes": 0,
+      "n_rechecked": 0,
+      "n_changed_output": 0,
+      "n_new_exact": 0,
+      "limit": "scanned archived v1 raw rows for prompt-echo pattern; v2 cap prevents the original truncation mode"
+    },
+    "alt_template": {
+      "status": "pass",
+      "rows": 48,
+      "models": [
+        "pythia-160m",
+        "qwen2.5-0.5b"
+      ],
+      "limit": "small zero-shot sensitivity run only; excluded from headline metrics"
+    },
+    "extraction_human": {
+      "status": "pending",
+      "rows": 40,
+      "labelled": 0,
+      "limit": "v2 sample left blank by design; v1 human labels used as primary evidence"
+    }
+  },
+  "go_no_go": [
+    {
+      "family": "pythia",
+      "n": 2,
+      "exact_min": 0.0,
+      "exact_max": 0.4,
+      "digit_min": 0.015,
+      "digit_max": 0.54,
+      "logp_min": -3.522594582239787,
+      "edit_min": 0.015,
+      "edit_max": 0.5433333333333334,
+      "logp_max": -2.072862994273504,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 3,
+      "exact_min": 0.0,
+      "exact_max": 0.07,
+      "digit_min": 0.0025,
+      "digit_max": 0.4116666666666666,
+      "logp_min": -3.3859049295385684,
+      "edit_min": 0.0025,
+      "edit_max": 0.41666666666666674,
+      "logp_max": -2.5561183939377465,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 4,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.011000000000000001,
+      "digit_max": 0.14049999999999996,
+      "logp_min": -3.1246326533555986,
+      "edit_min": 0.020999999999999998,
+      "edit_max": 0.16849999999999998,
+      "logp_max": -2.5389498716592787,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 5,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.004,
+      "digit_max": 0.07166666666666667,
+      "logp_min": -2.990567880392075,
+      "edit_min": 0.008999999999999998,
+      "edit_max": 0.10899999999999997,
+      "logp_max": -2.5905649629433953,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 6,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.004523809523809524,
+      "digit_max": 0.0638095238095238,
+      "logp_min": -2.870057774498349,
+      "edit_min": 0.007380952380952381,
+      "edit_max": 0.09428571428571429,
+      "logp_max": -2.5583811568646206,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 8,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.003333333333333333,
+      "digit_max": 0.09152777777777775,
+      "logp_min": -2.816094535688559,
+      "edit_min": 0.005555555555555557,
+      "edit_max": 0.1408333333333333,
+      "logp_max": -2.4229682327310242,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 10,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.004636363636363637,
+      "digit_max": 0.0837272727272727,
+      "logp_min": -2.7486078970865764,
+      "edit_min": 0.014454545454545453,
+      "edit_max": 0.14045454545454544,
+      "logp_max": -2.4043070894804868,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "pythia",
+      "n": 12,
+      "exact_min": 0.0,
+      "exact_max": 0.0,
+      "digit_min": 0.005,
+      "digit_max": 0.0982051282051282,
+      "logp_min": -2.6982349058909283,
+      "edit_min": 0.006666666666666666,
+      "edit_max": 0.14698717948717946,
+      "logp_max": -2.428370331097872,
+      "smallest_model": "pythia-160m",
+      "largest_model": "pythia-2.8b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 2,
+      "exact_min": 0.98,
+      "exact_max": 1.0,
+      "digit_min": 0.9883333333333334,
+      "digit_max": 1.0,
+      "logp_min": -0.1766880298066341,
+      "edit_min": 0.9883333333333334,
+      "edit_max": 1.0,
+      "logp_max": -0.03391671575334233,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 3,
+      "exact_min": 0.92,
+      "exact_max": 0.99,
+      "digit_min": 0.975,
+      "digit_max": 0.9925,
+      "logp_min": -0.17541707855290345,
+      "edit_min": 0.975,
+      "edit_max": 0.9925,
+      "logp_max": -0.08542589417425915,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 4,
+      "exact_min": 0.78,
+      "exact_max": 0.91,
+      "digit_min": 0.925,
+      "digit_max": 0.9555000000000001,
+      "logp_min": -0.23161504694644827,
+      "edit_min": 0.925,
+      "edit_max": 0.9555000000000001,
+      "logp_max": -0.11035108591342574,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 5,
+      "exact_min": 0.65,
+      "exact_max": 0.89,
+      "digit_min": 0.8956666666666667,
+      "digit_max": 0.963,
+      "logp_min": -0.31356776406470455,
+      "edit_min": 0.8973333333333335,
+      "edit_max": 0.963,
+      "logp_max": -0.09194155420556976,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 6,
+      "exact_min": 0.17,
+      "exact_max": 0.86,
+      "digit_min": 0.7578571428571428,
+      "digit_max": 0.9621428571428572,
+      "logp_min": -0.7919274738542957,
+      "edit_min": 0.7607142857142858,
+      "edit_max": 0.9621428571428572,
+      "logp_max": -0.08429948401811997,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 8,
+      "exact_min": 0.07,
+      "exact_max": 0.83,
+      "digit_min": 0.5832222222222222,
+      "digit_max": 0.9675,
+      "logp_min": -1.2538409861519986,
+      "edit_min": 0.5992222222222223,
+      "edit_max": 0.9675,
+      "logp_max": -0.08435537967934376,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 10,
+      "exact_min": 0.0,
+      "exact_max": 0.57,
+      "digit_min": 0.4641363636363636,
+      "digit_max": 0.8763473193473194,
+      "logp_min": -1.3302995953536172,
+      "edit_min": 0.5262575757575758,
+      "edit_max": 0.8793310023310025,
+      "logp_max": -0.21795887998845004,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    },
+    {
+      "family": "qwen2.5",
+      "n": 12,
+      "exact_min": 0.01,
+      "exact_max": 0.18,
+      "digit_min": 0.2815659340659341,
+      "digit_max": 0.8016849816849816,
+      "logp_min": -1.6330249474745673,
+      "edit_min": 0.3071520146520147,
+      "edit_max": 0.8153663003663004,
+      "logp_max": -0.4868736083287065,
+      "smallest_model": "qwen2.5-0.5b",
+      "largest_model": "qwen2.5-3b"
+    }
+  ],
+  "curve_fits_interpretable_by_family": {
+    "pythia": true,
+    "qwen2.5": false
+  },
+  "format_failures_total": 895,
+  "notes": [
+    "Two model families: Qwen2.5 (3 points) and Pythia (5 points).",
+    "Curve fits are per family; fewer than five points is non-interpretable.",
+    "Qwen 7B and Pythia 6.9B do not fit in 8.57 GB of fp16 weights.",
+    "Qwen 14B and 4-bit were not run because bitsandbytes is unavailable.",
+    "Human extraction labels and failure labels are pending unless filled by a person."
+  ]
+}

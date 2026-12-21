@@ -1,0 +1,2 @@
+status,source,n_total,n_empty_human_category,n_labelled,human_category_counts,auto_category_counts,auto_human_row_agreement
+reported,results/archive/rocm-pilot-v1/failure_sample.csv,30,0,30,"{""carry"": 6, ""formatting"": 13, ""length"": 1, ""other"": 10}","{""carry"": 10, ""length"": 8, ""other"": 12}",0.43333333333333335
