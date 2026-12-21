@@ -1,0 +1,18 @@
+case_id,raw,expected,expected_format_failure,actual,actual_format_failure,pass
+e00, 74804,74804,False,74804,False,True
+e01," 74804
+",74804,False,74804,False,True
+e02, 10548 + 64256 = 74804,74804,False,74804,False,True
+e03, 10548 + ,NONE,True,NONE,True,True
+e04," 1,234",1234,False,1234,False,True
+e05,,NONE,False,NONE,False,True
+e06, 12 34,12,False,12,False,True
+e07,The answer is 74804.,74804,False,74804,False,True
+e08," 10548 + 64256 = 1,234",1234,False,1234,False,True
+e09, 10548 + 64256 =,NONE,True,NONE,True,True
+e10, 10548 + 64256 = 74804 extra 99,74804,False,74804,False,True
+e11, -42,-42,False,-42,False,True
+e12,"
+",NONE,False,NONE,False,True
+e13,  = 007,007,False,007,False,True
+e14," 10548 + 64256 = 74,804",74804,False,74804,False,True

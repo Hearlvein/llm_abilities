@@ -1,27 +1,36 @@
 {
   "status": "pass",
-  "pilot_items": 400,
-  "full_items": 600,
-  "fewshot_items": 16,
+  "version": "rocm-pilot-v2",
+  "pilot_items": 800,
+  "full_items": 800,
+  "fewshot_items": 32,
   "n_values": [
     2,
     3,
     4,
-    5
+    5,
+    6,
+    8,
+    10,
+    12
   ],
   "pilot_per_n": 100,
-  "full_per_n": 150,
+  "full_per_n": 100,
   "fewshot_per_n": 4,
   "seeds": {
-    "pilot": 20261211,
-    "full": 20261212,
-    "fewshot": 20261213
+    "pilot": 20261214,
+    "full": 20261215,
+    "fewshot": 20261216
   },
+  "v1_pairs_excluded": 1011,
   "checks": [
     "column-wise gold equals int addition",
     "no duplicate unordered pairs",
     "few-shot disjoint from pilot and full",
+    "pilot and full disjoint",
+    "v2 items disjoint from archived v1 items",
     "operands have exactly n digits",
+    "gold has n or n+1 digits",
     "per-n counts equal configured counts"
   ]
 }
