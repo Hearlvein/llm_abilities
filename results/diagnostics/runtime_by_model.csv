@@ -1,9 +1,0 @@
-model,family,params_b,quant,load_seconds,run_seconds,rows_written,rows_in_run,seconds_per_row
-pythia-160m,pythia,0.162,none,,0.0,0,1600,
-pythia-410m,pythia,0.405,none,,0.0,0,1600,
-qwen2.5-0.5b,qwen2.5,0.494,none,,0.0,0,1600,
-pythia-1b,pythia,1.012,none,,0.0,0,1600,
-pythia-1.4b,pythia,1.415,none,,0.0,0,1600,
-qwen2.5-1.5b,qwen2.5,1.544,none,,0.0,0,1600,
-pythia-2.8b,pythia,2.775,none,,0.0,0,1600,
-qwen2.5-3b,qwen2.5,3.086,none,,0.0,0,1600,

@@ -1,0 +1,98 @@
+# Four-shot prompt, main Q/A format.
+# One section per digit length: four fixed examples followed by the target question template.
+
+[n=2]
+Q: What is 10 + 69?
+A: 79
+Q: What is 12 + 90?
+A: 102
+Q: What is 54 + 94?
+A: 148
+Q: What is 56 + 79?
+A: 135
+Q: What is {a} + {b}?
+A:
+
+[n=3]
+Q: What is 125 + 713?
+A: 838
+Q: What is 168 + 665?
+A: 833
+Q: What is 298 + 381?
+A: 679
+Q: What is 367 + 583?
+A: 950
+Q: What is {a} + {b}?
+A:
+
+[n=4]
+Q: What is 2405 + 4314?
+A: 6719
+Q: What is 2823 + 8943?
+A: 11766
+Q: What is 3852 + 8277?
+A: 12129
+Q: What is 7047 + 7599?
+A: 14646
+Q: What is {a} + {b}?
+A:
+
+[n=5]
+Q: What is 29865 + 93488?
+A: 123353
+Q: What is 43110 + 71457?
+A: 114567
+Q: What is 66629 + 87202?
+A: 153831
+Q: What is 85083 + 99351?
+A: 184434
+Q: What is {a} + {b}?
+A:
+
+[n=6]
+Q: What is 111391 + 370171?
+A: 481562
+Q: What is 153022 + 676722?
+A: 829744
+Q: What is 162958 + 899952?
+A: 1062910
+Q: What is 352188 + 729305?
+A: 1081493
+Q: What is {a} + {b}?
+A:
+
+[n=8]
+Q: What is 13814886 + 67471129?
+A: 81286015
+Q: What is 17762283 + 39605375?
+A: 57367658
+Q: What is 30522138 + 85568627?
+A: 116090765
+Q: What is 68976697 + 74971702?
+A: 143948399
+Q: What is {a} + {b}?
+A:
+
+[n=10]
+Q: What is 3417095827 + 9375247805?
+A: 12792343632
+Q: What is 5051227842 + 6699483550?
+A: 11750711392
+Q: What is 5171010062 + 8392449516?
+A: 13563459578
+Q: What is 7896617335 + 8360236681?
+A: 16256854016
+Q: What is {a} + {b}?
+A:
+
+[n=12]
+Q: What is 439541274103 + 770826199578?
+A: 1210367473681
+Q: What is 445104988028 + 784431803698?
+A: 1229536791726
+Q: What is 486492271812 + 600472364048?
+A: 1086964635860
+Q: What is 747786932775 + 927037475715?
+A: 1674824408490
+Q: What is {a} + {b}?
+A:

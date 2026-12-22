@@ -1,0 +1,82 @@
+{
+  "study_id": "llm_addition_v2_main",
+  "models": {
+    "pythia-160m": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-160m",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-160m",
+      "tokenizer_revision": "unknown",
+      "parameters": 162322944
+    },
+    "pythia-410m": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-410m",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-410m",
+      "tokenizer_revision": "unknown",
+      "parameters": 405334016
+    },
+    "pythia-1b": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-1b",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-1b",
+      "tokenizer_revision": "unknown",
+      "parameters": 1011781632
+    },
+    "pythia-1.4b": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-1.4b",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-1.4b",
+      "tokenizer_revision": "unknown",
+      "parameters": 1414647808
+    },
+    "pythia-2.8b": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-2.8b",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-2.8b",
+      "tokenizer_revision": "unknown",
+      "parameters": 2775208960
+    },
+    "qwen2.5-0.5b": {
+      "family": "qwen2.5",
+      "checkpoint": "Qwen/Qwen2.5-0.5B",
+      "revision": "unknown",
+      "tokenizer": "Qwen/Qwen2.5-0.5B",
+      "tokenizer_revision": "unknown",
+      "parameters": 494032768
+    },
+    "qwen2.5-1.5b": {
+      "family": "qwen2.5",
+      "checkpoint": "Qwen/Qwen2.5-1.5B",
+      "revision": "unknown",
+      "tokenizer": "Qwen/Qwen2.5-1.5B",
+      "tokenizer_revision": "unknown",
+      "parameters": 1543714304
+    },
+    "qwen2.5-3b": {
+      "family": "qwen2.5",
+      "checkpoint": "Qwen/Qwen2.5-3B",
+      "revision": "unknown",
+      "tokenizer": "Qwen/Qwen2.5-3B",
+      "tokenizer_revision": "unknown",
+      "parameters": 3085938688
+    }
+  },
+  "prompt_conditions": {
+    "zero": "zero_shot",
+    "few": "four_shot"
+  },
+  "generation": {
+    "decoding": "greedy",
+    "max_new_tokens": 40,
+    "stop_at_newline": true,
+    "batch_size": 1,
+    "dtype": "float16",
+    "quant": "none",
+    "random_seed": "unknown"
+  }
+}

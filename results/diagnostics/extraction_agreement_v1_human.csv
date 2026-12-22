@@ -1,2 +1,0 @@
-status,source,n_total,n_empty_human_label,n_labelled,agreement,ci_lo,ci_hi,n_disagreements
-reported,results/archive/rocm-pilot-v1/extraction_check.csv,40,0,40,0.6,0.445956198273935,0.7365188938759863,16

@@ -1,9 +1,0 @@
-true_shape,noise_sd,reps,chosen_linear,chosen_sigmoid,fit_failed,recovery_rate
-linear,0.01,500,500,0,0,1.0
-linear,0.03,500,416,84,0,0.832
-linear,0.05,500,329,171,0,0.658
-linear,0.1,500,205,295,0,0.41
-sigmoid,0.01,500,0,500,0,1.0
-sigmoid,0.03,500,5,495,0,0.99
-sigmoid,0.05,500,30,470,0,0.94
-sigmoid,0.1,500,72,428,0,0.856
