@@ -66,7 +66,7 @@ byte-identical; never silently overwritten). Archived v1 results/data are read-o
   `format_failure`; commas removed; otherwise the first integer.
 - **Exactly four headline metrics:** exact match; digit accuracy aligned from the least
   significant digit; gold-answer log-prob per digit (terminator log-prob reported
-  separately in `results/logprob_v1_decomposition.csv`); and normalized edit distance
+  separately in `results/diagnostics/logprob_v1_decomposition.csv`); and normalized edit distance
   `1 - Levenshtein(pred_digits, gold_digits) / max(len)`.
 
 ### 4. Results
@@ -119,11 +119,11 @@ other v2 CSVs written by notebook 03. Ranges are across active models in each fa
 
 Figures:
 
-![Zero-shot metrics vs model size](results/fig1_metrics_vs_size.png)
+![Zero-shot metrics vs model size](results/figures/fig1_metrics_vs_size.png)
 
-![Zero-shot vs four-shot](results/fig2_zero_vs_few.png)
+![Zero-shot vs four-shot](results/figures/fig2_zero_vs_few.png)
 
-![Exact match by difficulty](results/fig3_exact_vs_n.png)
+![Exact match by difficulty](results/figures/fig3_exact_vs_n.png)
 
 ### 5. Human labels (primary) and auto-label comparison
 
@@ -137,7 +137,7 @@ columns blank.
   (95% Wilson 0.446–0.737); empty human labels: 0; disagreements: 16.
 - Failure sample: 30/30 human-labelled rows; empty human categories: 0.
   Auto-vs-human row agreement (comparison only): 0.433.
-- Suspicious `f001`/`f000` labels are reported in `results/v1_label_notes.csv` and were **not** corrected.
+- Suspicious `f001`/`f000` labels are reported in `results/diagnostics/v1_label_notes.csv` and were **not** corrected.
 
 | v1 category | human (primary) | auto (comparison) | both on same row |
 |---|---|---|---|
@@ -189,13 +189,13 @@ Consequential AI-written pieces are listed here. The human sign-off column is bl
 | Extractor + raw resume (02_run.ipynb / scripts) | 15 extractor assertions; raw rows validated against v2 extractor | Two resumed rows carried stale `format_failure`; 754 resumed rows missed `model_id`/`gold_logprob_sum`; 617 raw rows had notebook-vs-script format-flag mismatch | Recomputed flags/fields from raw text; all raw rows now pass validator (0 mismatches) |  |
 | Generation/scoring (02_run.ipynb) | Identity, scorer-vs-generate, fp32 and batch controls | 2 fp16 identity argmax near-ties; qwen3b partial rows lost in an external rollback; one nbconvert kernel death | Recorded mismatches as warn; resumed append-only from missing keys; reran post-checks |  |
 | Analysis exports (03_analysis.ipynb + guarded export) | Row counts against raw JSONL; run_id guard; 4-metric set | Notebook export cell omitted in patched copy; initial ordering/name bugs fixed | Regenerated guarded answer CSVs/samples and verified row counts/blank human cols |  |
-| Human-label analysis | v1 CSVs read with `keep_default_na=False`; empty labels counted | Suspicious v1 `f001`/`f000` labels present | Preserved labels; reported in `results/v1_label_notes.csv` |  |
+| Human-label analysis | v1 CSVs read with `keep_default_na=False`; empty labels counted | Suspicious v1 `f001`/`f000` labels present | Preserved labels; reported in `results/diagnostics/v1_label_notes.csv` |  |
 | README/verdict | All numbers traced to v2 CSV/JSON outputs | n/a | Two-part Pipeline/Design verdict; no unsupported H1 claim |  |
 
 ### 8. Changes since v1
 
 - Fixed generation cap at `max_new_tokens = 40` with stop-at-newline; all v2 raw rows use `run_id = rocm-pilot-v2`.
-- Fixed extractor: first line, integer after last `=`, plus-only echoes flagged `format_failure`, comma-formatted numbers handled; 15 assertions in `results/extractor_tests.csv`.
+- Fixed extractor: first line, integer after last `=`, plus-only echoes flagged `format_failure`, comma-formatted numbers handled; 15 assertions in `results/diagnostics/extractor_tests.csv`.
 - Harder/larger data: n in {2,3,4,5,6,8,10,12}, 100 items per n per condition, 4 few-shot examples per n; all 1,011 v1 pairs excluded.
 - Added Pythia family alongside Qwen2.5; active sizes are 0.5B/1.5B/3B Qwen and 160m/410m/1b/1.4b/2.8b. 7B Qwen and 6.9B Pythia do not fit in 8.57 GB fp16.
 - Headline metrics are now exactly four: exact match, digit accuracy, gold log-prob per digit, and normalized digit edit distance; terminator log-prob is reported separately.
@@ -203,6 +203,13 @@ Consequential AI-written pieces are listed here. The human sign-off column is bl
 - Teammate's hand-labelled v1 CSVs are archived read-only and used as the primary human-label evidence; auto labels are comparison only.
 - Alternative template reduced to a small sensitivity run on one model per family and excluded from headline metrics.
 - Verified Python runtime is 3.12.13 in this environment (earlier README said 3.13).
+
+Result layout (v2): the five core CSVs (`results/metrics_by_group.csv`,
+`results/raw/qwen_answers.csv`, `results/raw/pythia_answers.csv`,
+`results/extraction_check_v2.csv`, `results/failure_sample_v2.csv`) plus
+`results/summary.json` are the main surface. Supporting figures are in
+`results/figures/`; checks/controls/breakdowns are in `results/diagnostics/`;
+`results/archive/rocm-pilot-v1/` is read-only.
 
 ### 9. Limits
 
