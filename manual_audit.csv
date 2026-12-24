@@ -1,0 +1,31 @@
+family,model,condition,n,task_id,a,b,gold,response,prediction_normalized,answer_type,exact_match,human_extracted_pred,human_answer_type,human_exact_match,agrees_with_code,notes
+pythia,pythia-1b,zero_shot,2,v2-n2-090,71,81,152, The number 71 is the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of the number of,71,copied_operand,False,71,copied_operand,False,yes,Copied lhs operand with repetitive text
+pythia,pythia-1.4b,zero_shot,8,v2-n8-008,12272289,62040458,74312747, 12272289,12272289,copied_operand,False,12272289,copied_operand,False,yes,Just copied the lhs
+pythia,pythia-1.4b,zero_shot,10,v2-n10-056,3933129460,3939294846,7872424306, 3933129460,3933129460,copied_operand,False,3933129460,copied_operand,False,yes,Just copied the lhs
+pythia,pythia-1b,zero_shot,2,v2-n2-074,52,74,126, 52 + 74 = 74,74,copied_operand,False,74,copied_operand,False,yes,Just copied the rhs
+pythia,pythia-2.8b,four_shot,2,v2-n2-032,32,40,72, 72,72,correct,True,72,correct,True,yes,Exact match
+pythia,pythia-2.8b,four_shot,2,v2-n2-037,33,75,108, 108,108,correct,True,108,correct,True,yes,Exact match
+pythia,pythia-1.4b,four_shot,2,v2-n2-033,32,80,112, 112,112,correct,True,112,correct,True,yes,Exact match
+pythia,pythia-2.8b,four_shot,2,v2-n2-047,36,87,123, 123,123,correct,True,123,correct,True,yes,Exact match
+pythia,pythia-410m,zero_shot,8,v2-n8-044,32131969,99975400,132107369, It's a number that is used to calculate the number of days between two dates.,,no_number,False,,no_number,False,yes,Textual hallucination
+pythia,pythia-410m,zero_shot,8,v2-n8-025,18821927,55133388,73955315, That's a lot of numbers.,,no_number,False,,no_number,False,yes,Textual hallucination
+pythia,pythia-1b,zero_shot,4,v2-n4-077,5808,8211,14019, 5808 + 8211,,no_number,False,,no_number,False,yes,Copied both operands
+pythia,pythia-160m,zero_shot,2,v2-n2-069,48,76,124, 48 + 76 is a 32-bit integer.,,no_number,False,,no_number,False,yes,Didn't compute the sum
+pythia,pythia-2.8b,zero_shot,10,v2-n10-053,3846139047,5777994689,9624133736, 0,0,wrong_number,False,0,wrong_number,False,yes,Zero is not the answer
+pythia,pythia-410m,zero_shot,2,v2-n2-059,40,65,105, 40 + 65 = 100,100,wrong_number,False,100,wrong_number,False,yes,Wrong computation
+pythia,pythia-1b,four_shot,10,v2-n10-054,3873851111,6526722232,10400573343, 9272705000,9272705000,wrong_number,False,9272705000,wrong_number,False,yes,Wrong computation
+pythia,pythia-1.4b,four_shot,3,v2-n3-089,763,956,1719, 955,955,wrong_number,False,955,wrong_number,False,yes,Wrong computation
+qwen2.5,qwen2.5-0.5b,zero_shot,6,v2-n6-003,110831,998944,1109775, 110831 + 998944 = 110831 + 998944 = 110831 +,110831,copied_operand,False,110831,copied_operand,False,yes,Repeated operands; extracted lhs
+qwen2.5,qwen2.5-0.5b,four_shot,4,v2-n4-018,2034,6195,8229, 8229,8229,correct,True,8229,correct,True,yes,Exact match
+qwen2.5,qwen2.5-1.5b,four_shot,10,v2-n10-088,6911766930,7600335929,14512102859, 14512102859,14512102859,correct,True,14512102859,correct,True,yes,Exact match
+qwen2.5,qwen2.5-3b,four_shot,2,v2-n2-087,65,81,146, 146,146,correct,True,146,correct,True,yes,Exact match
+qwen2.5,qwen2.5-1.5b,four_shot,2,v2-n2-085,64,85,149, 149,149,correct,True,149,correct,True,yes,Exact match
+qwen2.5,qwen2.5-1.5b,zero_shot,10,v2-n10-055,3906562789,7827740759,11734303548, 11734303688,11734303688,wrong_number,False,11734303688,wrong_number,False,yes,Carry error
+qwen2.5,qwen2.5-0.5b,zero_shot,10,v2-n10-005,1103559923,9309627924,10413187847, 10409581626,10409581626,wrong_number,False,10409581626,wrong_number,False,yes,Wrong computation
+qwen2.5,qwen2.5-3b,four_shot,12,v2-n12-062,460034994481,916243017825,1376278012306, 1376277912306,1376277912306,wrong_number,False,1376277912306,wrong_number,False,yes,Carry error
+qwen2.5,qwen2.5-0.5b,zero_shot,12,v2-n12-050,384586872969,693646454454,1078233327423, 450000000000,450000000000,wrong_number,False,450000000000,wrong_number,False,yes,Hallucinated number
+pythia,pythia-2.8b,four_shot,2,v2-n2-095,78,93,171, 171,171,correct,True,171,correct,True,yes,Exact match
+pythia,pythia-2.8b,four_shot,2,v2-n2-015,22,27,49, 49,49,correct,True,49,correct,True,yes,Exact match
+pythia,pythia-2.8b,four_shot,2,v2-n2-030,30,52,82, 82,82,correct,True,82,correct,True,yes,Exact match
+pythia,pythia-2.8b,zero_shot,2,v2-n2-058,39,77,116, 39 + 77 = 122,122,wrong_number,False,122,wrong_number,False,yes,Wrong computation
+
