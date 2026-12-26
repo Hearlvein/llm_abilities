@@ -41,6 +41,23 @@
       "tokenizer_revision": "unknown",
       "parameters": 2775208960
     },
+    "pythia-6.9b": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-6.9b",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-6.9b",
+      "tokenizer_revision": "unknown",
+      "parameters": 6857302016
+    },
+    "pythia-12b": {
+      "family": "pythia",
+      "checkpoint": "EleutherAI/pythia-12b",
+      "revision": "unknown",
+      "tokenizer": "EleutherAI/pythia-12b",
+      "tokenizer_revision": "unknown",
+      "parameters": 11846072320,
+      "quant": "int8-mlx"
+    },
     "qwen2.5-0.5b": {
       "family": "qwen2.5",
       "checkpoint": "Qwen/Qwen2.5-0.5B",

@@ -35,6 +35,10 @@ data/
     pythia-1.4b-gold-tokens.csv
     pythia-2.8b-answers.csv
     pythia-2.8b-gold-tokens.csv
+    pythia-6.9b-answers.csv
+    pythia-6.9b-gold-tokens.csv
+    pythia-12b-answers.csv
+    pythia-12b-gold-tokens.csv
 ```
 
 Each model has the same two CSV files in its family folder. `data/questions.csv`
@@ -47,7 +51,7 @@ is the 800-question coverage reference (100 per digit length 2/3/4/5/6/8/10/12).
 - `model, family, checkpoint, params_b`
 - `task_id, condition, n, a, b, gold`
 - `prompt_variant, prompt, raw`
-- `decoding, max_new_tokens, dtype, gold_logprob_sum`
+- `decoding, max_new_tokens, dtype, gold_logprob_sum, quant`
 
 `<model>-gold-tokens.csv` (one row per teacher-forced gold token):
 
@@ -72,12 +76,17 @@ python -m pip install -r requirements.txt
 ## Generate
 
 Open `run.ipynb`, set `MODELS` (model names from `study.json`), then run the notebook.
-Defaults are a safe no-op (`MODELS = []`).
+It is currently set to `["pythia-6.9b", "pythia-12b"]`; set `MODELS = []` for a
+safe no-op.
 
 - Existing rows are skipped by `(condition, task_id)` unless `OVERWRITE = True`.
 - New rows are written atomically to the model's family folder after each item, so a
   run can be resumed.
 - The notebook prints coverage and missing gold-token checks after writing.
+- `pythia-6.9b` uses the default fp16 PyTorch path; `pythia-12b` uses an MLX int8
+  weight-only conversion (`quant: int8-mlx` in `study.json`), because fp16 weights
+  do not fit in this host's unified memory. The conversion is cached outside the repo
+  under `~/.cache/llm_abilities/mlx/`.
 
 ## Analyze
 
@@ -117,12 +126,17 @@ shows the summary table, renders the six figures inline, and saves them as PNGs 
 
 ## Limitations / claim guardrails
 
-- Qwen has 3 checkpoints (0.5B/1.5B/3B): treat within-family size trends as
-  descriptive/pilot evidence only; do not make emergence or scaling-law claims.
+- Qwen has 3 checkpoints (0.5B/1.5B/3B) and Pythia has 7: treat within-family
+  size trends as descriptive/pilot evidence only; do not make emergence or
+  scaling-law claims.
+- `pythia-12b` is int8-quantized via MLX while all other models are fp16; treat
+  comparisons involving 12B as including a quantization difference. On a
+  20-item `pythia-2.8b` control the MLX int8 path reproduced all 20 raw answers
+  exactly with a mean gold-logprob-sum difference of 0.022.
 - Gold log-probabilities are comparable only within the same family and digit length
   (fixed prompt/answer form); do not compare log-prob values across families or
   across *n*. The first-vs-remaining digit-token split is also tokenizer-dependent.
-- 1,868 rows have no parseable numeric prediction (all Pythia) and score 0 on exact
+- 1,902 rows have no parseable numeric prediction (all Pythia) and score 0 on exact
   match / digit accuracy / edit similarity by design; most are Pythia format
   failures (unfinished `a+b` / prose). Parseability is reported alongside accuracy.
 - The corrected extractor differs from the archived pilot extraction rule on a small

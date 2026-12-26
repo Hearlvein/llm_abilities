@@ -10,6 +10,8 @@ import hashlib
 import json
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -58,7 +60,7 @@ EQUATION_LINE_RE = re.compile(r"(?m)^\d+ \+ \d+ = \d+$")
 ANSWER_CSV_COLUMNS = (
     "model", "family", "checkpoint", "params_b", "task_id", "condition",
     "n", "a", "b", "gold", "prompt_variant", "prompt", "raw", "decoding",
-    "max_new_tokens", "dtype", "gold_logprob_sum",
+    "max_new_tokens", "dtype", "gold_logprob_sum", "quant",
 )
 TOKEN_CSV_COLUMNS = (
     "model", "task_id", "condition", "token_index", "token", "logprob",
@@ -511,6 +513,84 @@ def load_model_runtime(model_name, dtype="float16"):
     return model, tokenizer
 
 
+def mlx_model_dir(model_name):
+    """Cached local MLX conversion directory (outside the repository)."""
+    return Path.home() / ".cache" / "llm_abilities" / "mlx" / model_name
+
+
+def load_mlx_runtime(model_name, q_bits=8):
+    """Load an 8-bit quantized causal LM via MLX; dependencies imported lazily."""
+    import mlx_lm
+
+    spec = MODEL_REGISTRY[model_name]
+    target = mlx_model_dir(model_name)
+    if not (target / "config.json").exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                sys.executable, "-m", "mlx_lm", "convert",
+                "--hf-path", spec["checkpoint"],
+                "--mlx-path", str(target),
+                "-q", "--q-bits", str(q_bits),
+            ],
+            check=True,
+        )
+    return mlx_lm.load(str(target))
+
+
+def generate_answer_mlx(model, tokenizer, prompt, max_new_tokens=40):
+    """Greedy MLX continuation, cut at the first actual newline."""
+    import mlx.core as mx
+    from mlx_lm.generate import make_prompt_cache
+
+    stop_ids = {tokenizer.eos_token_id}
+    stop_ids.update(tokenizer.encode("\n", add_special_tokens=False))
+    stop_ids.discard(tokenizer.eos_token_id)
+    prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
+    generated = []
+    cache = make_prompt_cache(model)
+    for step in range(max_new_tokens):
+        inp = mx.array(prompt_ids) if step == 0 else mx.array([generated[-1]])
+        logits = model(inp[None], cache=cache)
+        nxt = int(mx.argmax(logits[:, -1, :], axis=-1).item())
+        if nxt in stop_ids:
+            break
+        generated.append(nxt)
+    text = tokenizer.decode(generated, skip_special_tokens=False)
+    cut = text.find("\n")
+    return text[:cut] if cut != -1 else text
+
+
+def gold_token_scores_mlx(model, tokenizer, prompt, gold):
+    """Teacher-forced MLX log-probabilities of `" " + gold + "\\n"`."""
+    import mlx.core as mx
+    import mlx.nn as nn
+    import numpy as np
+
+    answer_text = " " + str(gold) + "\n"
+    prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
+    full_ids = tokenizer.encode(prompt + answer_text, add_special_tokens=False)
+    if full_ids[: len(prompt_ids)] == prompt_ids:
+        context_ids, answer_ids = prompt_ids, full_ids[len(prompt_ids) :]
+    else:
+        context_ids = prompt_ids
+        answer_ids = tokenizer.encode(answer_text, add_special_tokens=False)
+    logits = model(mx.array([context_ids + answer_ids]))
+    start = len(context_ids) - 1
+    selected = logits[0, start : start + len(answer_ids)].astype(mx.float32)
+    log_probs = nn.log_softmax(selected, axis=-1)
+    picked = np.asarray(
+        log_probs[mx.arange(len(answer_ids)), mx.array(answer_ids)]
+    ).tolist()
+    strings = [tokenizer.decode([tid], skip_special_tokens=False) for tid in answer_ids]
+    return {
+        "answer_text": "".join(strings),
+        "answer_token_strings": strings,
+        "answer_token_logprobs": [float(v) for v in picked],
+        "gold_logprob_sum": float(sum(picked)),
+    }
+
+
 def generate_answer(model, tokenizer, prompt, max_new_tokens=40):
     """Greedy continuation, cut at the first actual newline."""
     import torch
@@ -585,6 +665,7 @@ def make_run_row(question, condition, model_name, prompt, response, gold_scores)
         "decoding": generation["decoding"],
         "max_new_tokens": generation["max_new_tokens"],
         "dtype": generation["dtype"],
+        "quant": spec.get("quant", generation["quant"]),
         "answer_text": gold_scores["answer_text"],
         "answer_token_strings": gold_scores["answer_token_strings"],
         "answer_token_logprobs": gold_scores["answer_token_logprobs"],
