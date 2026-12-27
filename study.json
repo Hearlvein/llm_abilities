@@ -81,6 +81,15 @@
       "tokenizer": "Qwen/Qwen2.5-3B",
       "tokenizer_revision": "unknown",
       "parameters": 3085938688
+    },
+    "qwen2.5-7b": {
+      "family": "qwen2.5",
+      "checkpoint": "Qwen/Qwen2.5-7B",
+      "revision": "unknown",
+      "tokenizer": "Qwen/Qwen2.5-7B",
+      "tokenizer_revision": "unknown",
+      "parameters": 7615616512,
+      "quant": "int8-mlx"
     }
   },
   "prompt_conditions": {

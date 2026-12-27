@@ -24,6 +24,8 @@ data/
     qwen2.5-1.5b-gold-tokens.csv
     qwen2.5-3b-answers.csv
     qwen2.5-3b-gold-tokens.csv
+    qwen2.5-7b-answers.csv
+    qwen2.5-7b-gold-tokens.csv
   pythia/
     pythia-160m-answers.csv
     pythia-160m-gold-tokens.csv
@@ -76,17 +78,16 @@ python -m pip install -r requirements.txt
 ## Generate
 
 Open `run.ipynb`, set `MODELS` (model names from `study.json`), then run the notebook.
-It is currently set to `["pythia-6.9b", "pythia-12b"]`; set `MODELS = []` for a
-safe no-op.
+It is currently set to `["qwen2.5-7b"]`; set `MODELS = []` for a safe no-op.
 
 - Existing rows are skipped by `(condition, task_id)` unless `OVERWRITE = True`.
 - New rows are written atomically to the model's family folder after each item, so a
   run can be resumed.
 - The notebook prints coverage and missing gold-token checks after writing.
-- `pythia-6.9b` uses the default fp16 PyTorch path; `pythia-12b` uses an MLX int8
-  weight-only conversion (`quant: int8-mlx` in `study.json`), because fp16 weights
-  do not fit in this host's unified memory. The conversion is cached outside the repo
-  under `~/.cache/llm_abilities/mlx/`.
+- `pythia-6.9b` uses the default fp16 PyTorch path; `pythia-12b` and `qwen2.5-7b`
+  use an MLX int8 weight-only conversion (`quant: int8-mlx` in `study.json`), because
+  fp16 weights do not fit in this host's unified memory. The conversion is cached
+  outside the repo under `~/.cache/llm_abilities/mlx/`.
 
 ## Analyze
 
@@ -126,13 +127,14 @@ shows the summary table, renders the six figures inline, and saves them as PNGs 
 
 ## Limitations / claim guardrails
 
-- Qwen has 3 checkpoints (0.5B/1.5B/3B) and Pythia has 7: treat within-family
+- Qwen has 4 checkpoints (0.5B/1.5B/3B/7B) and Pythia has 7: treat within-family
   size trends as descriptive/pilot evidence only; do not make emergence or
   scaling-law claims.
-- `pythia-12b` is int8-quantized via MLX while all other models are fp16; treat
-  comparisons involving 12B as including a quantization difference. On a
-  20-item `pythia-2.8b` control the MLX int8 path reproduced all 20 raw answers
-  exactly with a mean gold-logprob-sum difference of 0.022.
+- `pythia-12b` and `qwen2.5-7b` are int8-quantized via MLX while all other models
+  are fp16; treat comparisons involving them as including a quantization
+  difference. On 20-item controls (`pythia-2.8b`, `qwen2.5-3b`) the MLX int8 path
+  reproduced all 20 raw answers exactly in each case, with mean gold-logprob-sum
+  differences of 0.022 and 0.030 respectively.
 - Gold log-probabilities are comparable only within the same family and digit length
   (fixed prompt/answer form); do not compare log-prob values across families or
   across *n*. The first-vs-remaining digit-token split is also tokenizer-dependent.
