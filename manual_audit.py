@@ -35,16 +35,16 @@ def print_analysis(df: pd.DataFrame) -> None:
     em_ok = normalize_bool(df["exact_match"]) == normalize_bool(df["human_exact_match"])
     all_ok = pred_ok & type_ok & em_ok
 
-    print(f"Loaded {len(df)} audited rows (human labels preserved).\n")
-    print("=== Agreement Summary ===")
-    print(f"Extracted prediction agreement: {pred_ok.sum()}/{len(df)} ({pred_ok.mean():.1%})")
-    print(f"Answer type agreement:          {type_ok.sum()}/{len(df)} ({type_ok.mean():.1%})")
-    print(f"Exact match agreement:          {em_ok.sum()}/{len(df)} ({em_ok.mean():.1%})")
-    print(f"Full row agreement:             {all_ok.sum()}/{len(df)} ({all_ok.mean():.1%})\n")
+    print(f"Number of audited rows: {len(df)}\n")
+    print("> Summary")
+    print(f"Extracted prediction ok: {pred_ok.sum()}/{len(df)}")
+    print(f"Answer type ok:          {type_ok.sum()}/{len(df)}")
+    print(f"Exact match ok:          {em_ok.sum()}/{len(df)}")
+    print(f"Full row ok:             {all_ok.sum()}/{len(df)}\n")
 
-    print("=== Breakdown by Family x Answer Type ===")
+    print("> Breakdown by family & answer type")
     print(pd.crosstab(df["family"], df["answer_type"], margins=True))
-    print("\n=== Breakdown by Family x Condition ===")
+    print("\n> Breakdown by family & condition")
     print(pd.crosstab(df["family"], df["condition"], margins=True))
 
 
