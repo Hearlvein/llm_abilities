@@ -9,8 +9,15 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "mlx-lm>=0.32.2",
     "nbconvert>=7.18.0",
     "nbformat>=5.11.1",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
 ]
 
 [project.scripts]
@@ -19,3 +26,9 @@ llm-abilities = "llm_abilities:main"
 [build-system]
 requires = ["uv_build>=0.12.20,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+]
